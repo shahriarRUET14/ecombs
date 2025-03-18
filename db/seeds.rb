@@ -42,4 +42,24 @@ puts "Creating customers..."
   customer.add_role(:customer)
 end
 
+# Create sample products
+def create_sample_products
+  products_data = [
+    { name: 'Laptop', price: 999.99, stock: 50, description: 'High-performance laptop' },
+    { name: 'Smartphone', price: 599.99, stock: 100, description: 'Latest smartphone model' },
+    { name: 'Headphones', price: 199.99, stock: 75, description: 'Noise-cancelling headphones' },
+    { name: 'Tablet', price: 399.99, stock: 30, description: 'Lightweight tablet' },
+    { name: 'Smartwatch', price: 299.99, stock: 45, description: 'Fitness tracking smartwatch' }
+  ]
+
+  products_data.each do |product_data|
+    Product.create!(product_data)
+  end
+
+  puts "Created #{Product.count} products"
+end
+
+# Run seeds
+create_sample_products
+
 puts "Seed completed!"

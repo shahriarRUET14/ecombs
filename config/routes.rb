@@ -12,4 +12,16 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  namespace :api do
+    resources :products, only: [:index, :show]
+    resources :orders, only: [:create, :update]
+    resources :users, only: [:index]
+
+    namespace :admin do
+      resources :orders, only: [:index, :show, :update]
+    end
+  end
+
+  get 'dashboard', to: 'dashboard#index'
 end
