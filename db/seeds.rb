@@ -52,11 +52,11 @@ end
 # Create sample products
 puts "Creating sample products..."
 products_data = [
-  { name: 'Laptop', price: 999.99, stock: 50, description: 'High-performance laptop' },
-  { name: 'Smartphone', price: 599.99, stock: 100, description: 'Latest smartphone model' },
-  { name: 'Headphones', price: 199.99, stock: 75, description: 'Noise-cancelling headphones' },
-  { name: 'Tablet', price: 399.99, stock: 30, description: 'Lightweight tablet' },
-  { name: 'Smartwatch', price: 299.99, stock: 45, description: 'Fitness tracking smartwatch' }
+  { name: 'Gaming Laptop', price: 1299.99, stock: 50, description: 'High-performance gaming laptop' },
+  { name: 'iPhone 15 Pro', price: 999.99, stock: 100, description: 'Latest iPhone model' },
+  { name: 'Sony WH-1000XM4', price: 349.99, stock: 75, description: 'Premium noise-cancelling headphones' },
+  { name: 'iPad Pro 12.9"', price: 1099.99, stock: 30, description: 'Latest iPad Pro model' },
+  { name: 'Apple Watch Series 8', price: 399.99, stock: 45, description: 'Latest Apple Watch model' }
 ]
 
 products_data.each do |product_data|
