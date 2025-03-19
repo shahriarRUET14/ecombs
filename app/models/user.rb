@@ -24,7 +24,7 @@ class User < ApplicationRecord
   private
 
   def set_default_role
-    add_role(:user) if roles.blank?
+    add_role(:customer) if roles.blank?
   end
 
   # Use rolify's approach for querying admins

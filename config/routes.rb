@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  post "/graphql", to: "graphql#execute"
   devise_for :users,
     controllers: {
       sessions: 'users/sessions'
@@ -14,7 +15,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   namespace :api do
-    resources :products, only: [:index, :show]
+    resources :products
     resources :orders, only: [:create, :update]
     resources :users, only: [:index]
 

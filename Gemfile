@@ -50,7 +50,7 @@ gem "redis"
 gem 'devise'
 gem 'rolify'
 gem 'cancancan'
-gem 'faker' # For generating fake data
+gem 'graphql'
 
 # New gem for JSON API serialization
 gem 'jsonapi-serializer'
