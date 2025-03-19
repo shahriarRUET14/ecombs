@@ -12,11 +12,11 @@ Role.destroy_all
 # Create roles
 puts "Creating roles..."
 # Make sure roles are created correctly first
-admin_role = Role.create!(name: 'admin')
-customer_role = Role.create!(name: 'customer')
+admin_role = Role.find_or_create_by!(name: 'admin')
+customer_role = Role.find_or_create_by!(name: 'customer')
 
 # Verify roles were created
-puts "Roles created: #{Role.count} roles."
+puts "Roles created: #{Role.count} roles"
 
 # Create admin
 puts "Creating admin..."
@@ -27,9 +27,11 @@ admin = User.create!(
   phone: '1234567890',
   address: '123 Admin Street'
 )
-# Try both syntaxes to ensure it works
-admin.add_role :admin
+
+# Remove any existing roles and assign only admin role
+admin.roles = [admin_role]
 puts "Admin user has admin role: #{admin.has_role?(:admin)}"
+puts "Admin user has customer role: #{admin.has_role?(:customer)} (should be false)"
 
 # Create customers
 puts "Creating customers..."
@@ -41,8 +43,10 @@ puts "Creating customers..."
     phone: Faker::PhoneNumber.phone_number,
     address: Faker::Address.full_address
   )
-  customer.add_role :customer
+  # Remove any existing roles and assign only customer role
+  customer.roles = [customer_role]
   puts "Customer #{i+1} has customer role: #{customer.has_role?(:customer)}"
+  puts "Customer #{i+1} has admin role: #{customer.has_role?(:admin)} (should be false)"
 end
 
 # Create sample products
